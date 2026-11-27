@@ -1309,3 +1309,83 @@ class BackgroundWorkRunLateness(
         None
     }
 }
+
+/**
+ * The user tapped Move to Rubbish bin in the media preview. For a file in a shared folder, the
+ * event is sent when the user taps Move in the confirmation.
+ *
+ * @property entryPoint The control that the user tapped.
+ * @property source The screen that opened the media preview.
+ */
+@GeneralEvent
+class MediaPreviewMoveToRubbishBinTapped(
+    val entryPoint: EntryPoint,
+    val source: Source,
+) {
+    /**
+     * Control in the media preview
+     */
+    enum class EntryPoint {
+        /**
+         * The floating toolbar
+         */
+        FloatingToolbar,
+
+        /**
+         * The More bottom sheet
+         */
+        MoreBottomSheet
+    }
+
+    /**
+     * Screen that opened the media preview
+     */
+    enum class Source {
+        CloudDrive,
+        Recents,
+        Timeline,
+        Album,
+        MediaDiscovery,
+        Favourites,
+        Search,
+        OutgoingShare,
+        IncomingShare,
+        Other
+    }
+}
+
+/**
+ * The user tapped Undo on the snackbar after a file in the media preview moved to the Rubbish bin.
+ *
+ * @property source The screen that opened the media preview.
+ */
+@GeneralEvent
+class MediaPreviewMoveToRubbishBinUndone(
+    val source: Source,
+) {
+    /**
+     * Screen that opened the media preview
+     */
+    enum class Source {
+        CloudDrive,
+        Recents,
+        Timeline,
+        Album,
+        MediaDiscovery,
+        Favourites,
+        Search,
+        OutgoingShare,
+        IncomingShare,
+        Other
+    }
+}
+
+/**
+ * The media preview showed the error snackbar, because a file was not moved to the Rubbish bin.
+ *
+ * @property isOnline False when the device had no network connection.
+ */
+@GeneralEvent
+class MediaPreviewMoveToRubbishBinFailed(
+    val isOnline: Boolean,
+)

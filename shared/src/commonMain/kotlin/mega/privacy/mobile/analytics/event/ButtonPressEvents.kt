@@ -3388,3 +3388,33 @@ interface BatchRenameExtensionChangeConfirmed
     dialog = "Batch rename"
 )
 interface BatchRenameInProgressCancelled
+
+/**
+ * The user tapped Move in the shared-folder confirmation of the media preview.
+ */
+@ButtonPressEvent(
+    buttonName = "Move",
+    screen = "Media preview screen",
+    dialog = "Move to Rubbish bin shared folder confirmation"
+)
+interface MediaPreviewMoveToRubbishBinSharedFolderDialogMoveButton
+
+/**
+ * The user tapped Cancel in the shared-folder confirmation of the media preview.
+ */
+@ButtonPressEvent(
+    buttonName = "Cancel",
+    screen = "Media preview screen",
+    dialog = "Move to Rubbish bin shared folder confirmation"
+)
+interface MediaPreviewMoveToRubbishBinSharedFolderDialogCancelButton
+
+/**
+ * The user tapped Retry on the snackbar that the media preview shows when a file was not moved to
+ * the Rubbish bin.
+ */
+@ButtonPressEvent(
+    buttonName = "Move to Rubbish bin Retry",
+    screen = "Media preview screen"
+)
+interface MediaPreviewMoveToRubbishBinRetryButton

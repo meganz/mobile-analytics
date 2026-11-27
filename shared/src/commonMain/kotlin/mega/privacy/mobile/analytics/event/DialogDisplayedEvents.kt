@@ -118,3 +118,13 @@ interface BatchRenameDialogDisplayed
  */
 @DialogDisplayedEvent(dialog = "Batch rename extension change")
 interface BatchRenameExtensionChangeDialogDisplayed
+
+/**
+ * The media preview showed the confirmation before it moves a file in a shared folder to the
+ * Rubbish bin.
+ */
+@DialogDisplayedEvent(
+    dialog = "Move to Rubbish bin shared folder confirmation",
+    screen = "Media preview screen"
+)
+interface MediaPreviewMoveToRubbishBinSharedFolderDialogDisplayed

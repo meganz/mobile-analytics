@@ -2128,3 +2128,96 @@ interface CloudDriveStopSyncMenuItem
     screen = "Cloud Drive screen"
 )
 interface CloudDriveStopBackupMenuItem
+
+/**
+ * The user tapped Get link in the floating toolbar of the media preview.
+ */
+@MenuItemEvent(
+    menuItem = "Get link",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview floating toolbar"
+)
+interface MediaPreviewFloatingToolbarGetLinkMenuItem
+
+/**
+ * The user tapped Edit in the floating toolbar of the media preview.
+ */
+@MenuItemEvent(
+    menuItem = "Edit",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview floating toolbar"
+)
+interface MediaPreviewFloatingToolbarEditMenuItem
+
+/**
+ * The user tapped Slideshow in the floating toolbar of the media preview.
+ */
+@MenuItemEvent(
+    menuItem = "Slideshow",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview floating toolbar"
+)
+interface MediaPreviewFloatingToolbarSlideshowMenuItem
+
+/**
+ * The user tapped Download in the floating toolbar of the media preview.
+ */
+@MenuItemEvent(
+    menuItem = "Download",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview floating toolbar"
+)
+interface MediaPreviewFloatingToolbarDownloadMenuItem
+
+/**
+ * The user tapped Comments in the floating toolbar of the media preview. Comments shows only for
+ * files in shared folders with write access.
+ */
+@MenuItemEvent(
+    menuItem = "Comments",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview floating toolbar"
+)
+interface MediaPreviewFloatingToolbarCommentsMenuItem
+
+/**
+ * The user tapped Favourite in the top app bar of the media preview to add the file to the
+ * favourites.
+ */
+@MenuItemEvent(
+    menuItem = "Add to favourites",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview screen"
+)
+interface MediaPreviewAddFavouriteMenuToolbar
+
+/**
+ * The user tapped Favourite in the top app bar of the media preview to remove the file from the
+ * favourites.
+ */
+@MenuItemEvent(
+    menuItem = "Remove from favourites",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview screen"
+)
+interface MediaPreviewRemoveFavouriteMenuToolbar
+
+/**
+ * The user tapped Info in the top app bar of the media preview.
+ */
+@MenuItemEvent(
+    menuItem = "Info",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview screen"
+)
+interface MediaPreviewInfoMenuToolbar
+
+/**
+ * The user tapped More in the top app bar of the media preview, which opens the bottom sheet.
+ */
+@MenuItemEvent(
+    menuItem = "More",
+    menuType = MenuItemEvent.MenuType.Toolbar,
+    screen = "Media preview screen"
+)
+interface MediaPreviewMoreMenuToolbar
