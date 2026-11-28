@@ -80,6 +80,9 @@ interface LinkQRCodeDialog
 @DialogDisplayedEvent(dialog = "Remove links confirmation")
 interface LinkRemoveConfirmationDialog
 
+@DialogDisplayedEvent(dialog = "Close without copying", screen = "Protected link screen")
+interface LinkCloseWithoutCopyingDialog
+
 @DialogDisplayedEvent(dialog = "CustomiseNavigationTooltip", screen = "Home")
 interface CustomiseNavigationTooltipDisplayed
 

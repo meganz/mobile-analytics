@@ -2614,6 +2614,26 @@ interface LinkRemoveConfirmationRemoveButtonPressed
 interface LinkRemoveConfirmationCancelButtonPressed
 
 @ButtonPressEvent(
+    buttonName = "Close without copying close",
+    screen = "protected link screen",
+    dialog = "Close without copying"
+)
+interface LinkCloseWithoutCopyingCloseButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Close without copying go back",
+    screen = "protected link screen",
+    dialog = "Close without copying"
+)
+interface LinkCloseWithoutCopyingGoBackButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Remove link",
+    screen = "link settings screen"
+)
+interface LinkSettingsRemoveLinkButtonPressed
+
+@ButtonPressEvent(
     buttonName = "Tag chip",
     screen = "Search Screen"
 )

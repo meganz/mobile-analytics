@@ -270,6 +270,12 @@ interface LinkSettingsScreen
 interface AlbumLinkSettingsScreen
 
 @ScreenViewEvent
+interface LinkPasswordScreen
+
+@ScreenViewEvent
+interface ProtectedLinkScreen
+
+@ScreenViewEvent
 interface CustomiseNavigationScreen
 
 @ScreenViewEvent

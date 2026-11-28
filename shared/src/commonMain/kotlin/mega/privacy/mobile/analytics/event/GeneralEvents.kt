@@ -763,6 +763,63 @@ interface LinkExpiryDateChanged
 class LinkCreationFailed(val reason: String)
 
 @GeneralEvent
+interface LinkSharePasswordDialogDismissed
+
+@GeneralEvent
+interface LinkCreated
+
+@GeneralEvent
+interface LinkCreationRequestFailed
+
+@GeneralEvent
+interface LinkCreationTimedOut
+
+@GeneralEvent
+interface ShareLinkScreenClosedWhileLoading
+
+@GeneralEvent
+interface ShareLinkScreenClosedWhenReady
+
+@GeneralEvent
+interface ShareLinkScreenClosedOnError
+
+@GeneralEvent
+interface LinkQRCodeDialogClosed
+
+@GeneralEvent
+interface LinkQRCodeSaveFailed
+
+@GeneralEvent
+interface LinkQRCodeSavePermissionDenied
+
+@GeneralEvent
+interface LinkQRCodeShareSheetCompleted
+
+@GeneralEvent
+interface LinkExpiryDatePickerDismissed
+
+@GeneralEvent
+interface LinkPasswordTooWeakDisplayed
+
+@GeneralEvent
+interface LinkPasswordProtectedLinkCreationFailed
+
+@GeneralEvent
+interface LinkPasswordEntryCancelled
+
+@GeneralEvent
+interface ProtectedLinkScreenClosed
+
+@GeneralEvent
+interface LinkSettingsRemoveLinkSucceeded
+
+@GeneralEvent
+interface LinkSettingsRemoveLinkRequestFailed
+
+@GeneralEvent
+interface LinkSettingsRemoveLinkTimedOut
+
+@GeneralEvent
 class VideoPlaybackStartupFailureReasonNewVP(val errCode: Int, val reason: String)
 
 @GeneralEvent
