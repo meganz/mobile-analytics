@@ -5,6 +5,9 @@ BUILD_STEP = ''
  */
 BUILD_KMM_ANALYTICS_CMD = "build_kmm_analytics"
 
+// Job that reviews, approves and merges merge requests that only add events
+AUTO_MERGE_JOB = 'Analytics-Auto-Merge'
+
 // The log file of publishing lib to Artifactory
 ARTIFACTORY_PUBLISH_LOG = "artifactory_publish.log"
 
@@ -12,7 +15,7 @@ ARTIFACTORY_PUBLISH_LOG = "artifactory_publish.log"
 /**
  * common.groovy file with common methods
  */
-def common
+common = null
 
 pipeline {
     agent { label 'mac-jenkins-slave-android || mac-jenkins-slave' }
@@ -65,6 +68,7 @@ pipeline {
                         "**Last Commit:** (${env.GIT_COMMIT})" + getLastCommitMessage()
 
                 common.sendToMR(mergeRequestMessage)
+                startAutoMerge()
             }
         }
         cleanup {
@@ -158,6 +162,31 @@ private void fetchMainBranch() {
                 -c credential.helper='!f() { echo "username=${GIT_USERNAME}"; echo "password=${GIT_PASSWORD}"; }; f' \
                 fetch --no-tags origin +refs/heads/main:refs/remotes/origin/main
         '''
+    }
+}
+
+/**
+ * Start the Analytics-Auto-Merge job for this merge request. The job runs from main and checks
+ * every precondition again, so starting it is harmless. It must not fail this build, because the
+ * build itself succeeded.
+ */
+private void startAutoMerge() {
+    try {
+        if (!common.hasGitLabMergeRequest()) {
+            return
+        }
+        if (env.gitlabTargetBranch && env.gitlabTargetBranch != 'main') {
+            println("Auto-merge skipped: the target branch is ${env.gitlabTargetBranch}")
+            return
+        }
+        String mrNumber = common.getMrNumberInCD() ?: common.getMrNumberInCI()
+        String sha = env.gitlabMergeRequestLastCommit ?: env.GIT_COMMIT
+        build job: AUTO_MERGE_JOB, wait: false, parameters: [
+                string(name: 'MR_IID', value: mrNumber),
+                string(name: 'MR_SHA', value: sha),
+        ]
+    } catch (Exception e) {
+        println("Cannot start ${AUTO_MERGE_JOB}: ${e.message}")
     }
 }
 

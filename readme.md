@@ -16,6 +16,25 @@ New events are added to the *shared* module inside the *commonMain* folder
 3. Commit newly created interface/class as well as the generated/updated json file in the resources folder
  **NB! If the json file is not committed the event id might change causing the analytics data to become corrupted!**
 
+## Auto-merge of event merge requests
+
+After the MR pipeline succeeds, the `Analytics-Auto-Merge` Jenkins job reviews merge requests to `main` that only add events. It can approve and merge them without a human reviewer.
+
+A merge request qualifies when all of these are true:
+- It only modifies existing `shared/src/commonMain/kotlin/mega/privacy/mobile/analytics/event/*Events.kt` files and `shared/src/commonMain/resources/*.json` files. A new, deleted or renamed file, or any other path, goes to a human.
+- It is based on the tip of `main`. If it is behind, the job rebases it once (in the `approve` and `merge` modes) and waits for the new pipeline.
+- The merge request title and every commit title start with a Jira key and a space, or a Jira key, a colon and a space, for example `AND-12345 Add the album analytics events` or `IOS-12345: Add the album analytics events`. No commit unlocks the event ID or event API checks.
+- The JSON files only get new IDs in 0..999. `LegacyEvent.json` does not change, and no `@LegacyEvent` or `@Exclude` is added.
+- The events are only added. No existing event is removed, renamed or changed.
+- It adds at most 40 events, and its diff has at most 1,500 lines.
+- The AI review, with the `analytics-event-review` skill, finds no critical and no major issue.
+
+The job posts one note with the result, the Android and iOS IDs of the added events, and the AI report. If a human must review the merge request, the job adds the `Analytics needs review` label.
+
+To keep your merge request for a human, add the `Analytics manual review` label.
+
+The job has four modes: `off` does nothing; `shadow` only posts the note, with "would auto-merge: yes/no"; `approve` also approves qualifying merge requests, and a human merges them; `merge` also merges them. The setup is described at the end of `jenkinsfile/auto_merge.groovy`.
+
 ## Examples
 The below examples can also be found in the `Examples.kt` file in the `shared` module
 ```

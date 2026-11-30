@@ -35,6 +35,18 @@ Both checks compare with the tip of the baseline (`-PeventIdBaseline`, default `
 
 Running Gradle needs JDK 17 or newer (Android Studio's bundled JBR works). Toolchain versions (Gradle 9.6, AGP 9.4, Kotlin 2.4, KSP 2.3) are kept in step with the MEGA android app repo, except Kotlin, which is on 2.4.21 for the fix to KT-86443 (2.4.0 crashed iOS consumers in `-[KotlinBase description]`). The Android targets use the `com.android.kotlin.multiplatform.library` plugin, so Android settings live inside the `kotlin { android { } }` block of each module rather than a top-level `android {}` block.
 
+## Auto-merge of Event MRs
+
+`jenkinsfile/auto_merge.groovy` (Jenkins job `Analytics-Auto-Merge`) runs after a successful MR pipeline, from a checkout of `main`. The deterministic gate decides whether the MR may be merged without a human; the AI review can only veto.
+
+```bash
+./gradlew :shared:verifyAutoMergeEligibility -PautoMergeMrSha=<sha>   # Gate; baseline -PeventIdBaseline, default origin/main
+```
+
+The gate writes `shared/build/reports/autoMergeEligibility.json` (`eligible`, `reasons`, `addedEvents` with Android and iOS IDs), `autoMergeDiff.patch` (the diff without the JSON files) and `autoMergeContext.md` (related existing events) for the review. An ineligible MR is a normal result, not a failure. The rules, in order: only modified `event/*Events.kt` and `resources/*.json` files; based on the tip of the baseline; no unlock markers and a Jira key at the start of every commit title; JSON additions only, in 0..999, no `LegacyEvent.json` change, no added `@LegacyEvent` or `@Exclude`; the manifest only adds events; at most 40 events and 1,500 diff lines. To replay a commit, run the gate with `-PeventIdBaseline=<sha>^ -PautoMergeMrSha=<sha>`.
+
+Then `codeReview` (megagradle `mega.android.cicd` plugin) reviews the diff with the `analytics-event-review` skill. The plugin is applied only in the separate build `tools/ai-review`, so the main build and its IDE syncs do not download megagradle; run it with `./gradlew -p tools/ai-review codeReview ...` and absolute paths. The plugin version is in `tools/ai-review/build.gradle.kts`. The MR is approved only when the verdict is `approved` with no critical and no major finding. Authors opt out with the `Analytics manual review` label; the job adds `Analytics needs review` when a human must review. Mode `off | shadow | approve | merge`: the `AUTO_MERGE_MODE` job parameter (default `shadow`), overridden by the global env `ANALYTICS_AUTO_MERGE_MODE`.
+
 ## Architecture
 
 Four modules:
