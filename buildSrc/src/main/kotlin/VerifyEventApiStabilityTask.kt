@@ -12,9 +12,7 @@ import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.OutputFile
 import org.gradle.api.tasks.TaskAction
 import org.gradle.process.ExecOperations
-import java.io.ByteArrayOutputStream
 import java.io.File
-import java.nio.file.Files
 import javax.inject.Inject
 
 /**
@@ -114,33 +112,16 @@ abstract class VerifyEventApiStabilityTask : DefaultTask() {
     }
 
     private fun generateBaselineManifest(repo: File, base: String): String {
-        val worktree = Files.createTempDirectory("event-api-baseline").toFile()
-        val sources = eventSourceDir.get().asFile.relativeTo(repo).path
-        try {
-            gitOrFail(repo, "worktree", "add", "--detach", worktree.path, "HEAD")
-            File(worktree, sources).deleteRecursively()
-            gitOrFail(worktree, "checkout", base, "--", sources)
-            File(repo, "local.properties").takeIf { it.exists() }
-                ?.copyTo(File(worktree, "local.properties"))
-
-            val output = ByteArrayOutputStream()
-            val result = execOperations.exec {
-                workingDir = worktree
-                commandLine = listOf("./gradlew", "--console=plain", "-q", generateTaskPath.get())
-                standardOutput = output
-                errorOutput = output
-                isIgnoreExitValue = true
-            }
-            if (result.exitValue != 0) {
-                throw GradleException(
-                    "Cannot generate the event manifest of $base:\n" + output.toString().takeLast(4_000)
-                )
-            }
-            val manifest = File(worktree, manifestFile.get().asFile.relativeTo(repo).path)
-            return manifest.readText()
-        } finally {
-            git(repo, "worktree", "remove", "--force", worktree.path)
-            worktree.deleteRecursively()
+        val generator = EventManifestGenerator(
+            execOperations = execOperations,
+            repositoryDir = repo,
+            eventSourceDir = eventSourceDir.get().asFile,
+            manifestFile = manifestFile.get().asFile,
+            generateTaskPath = generateTaskPath.get(),
+        )
+        return when (val result = generator.generate(listOf(base)).single()) {
+            is ManifestResult.Generated -> result.json
+            is ManifestResult.Failed -> throw GradleException("Cannot generate the event manifest of $base:\n${result.log}")
         }
     }
 
@@ -167,21 +148,7 @@ abstract class VerifyEventApiStabilityTask : DefaultTask() {
         }
     }
 
-    private fun gitOrFail(dir: File, vararg args: String): String =
-        git(dir, *args) ?: throw GradleException("git ${args.joinToString(" ")} failed in $dir")
-
-    /** Runs git in [dir] and returns its trimmed output, or null if git fails. */
-    private fun git(dir: File, vararg args: String): String? {
-        val output = ByteArrayOutputStream()
-        val result = execOperations.exec {
-            workingDir = dir
-            commandLine = listOf("git") + args
-            standardOutput = output
-            errorOutput = ByteArrayOutputStream()
-            isIgnoreExitValue = true
-        }
-        return if (result.exitValue == 0) output.toString().trim() else null
-    }
+    private fun git(dir: File, vararg args: String): String? = execOperations.git(dir, *args)
 }
 
 /** Commit message marker that allows existing events to be changed or removed. */

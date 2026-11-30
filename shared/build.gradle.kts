@@ -4,6 +4,7 @@ import org.jetbrains.kotlin.gradle.plugin.mpp.Framework
 import org.jetbrains.kotlin.gradle.plugin.mpp.KotlinNativeTarget
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 import src.main.kotlin.HtmlTableTask
+import src.main.kotlin.VerifyAutoMergeEligibilityTask
 import src.main.kotlin.VerifyEventApiStabilityTask
 import src.main.kotlin.VerifyEventIdStabilityTask
 import src.main.kotlin.VerifySwiftPackageEventsTask
@@ -223,6 +224,18 @@ tasks.register<VerifyEventApiStabilityTask>("verifyEventApiStability") {
     allowChanges.set(providers.gradleProperty("allowEventApiChange").map(String::toBoolean).orElse(false))
     reportFile.set(layout.buildDirectory.file("reports/eventApiDiff.json"))
     dependsOn("kspCommonMainKotlinMetadata")
+}
+
+tasks.register<VerifyAutoMergeEligibilityTask>("verifyAutoMergeEligibility") {
+    repositoryDir.set(rootProject.layout.projectDirectory)
+    eventSourceDir.set(layout.projectDirectory.dir("src/commonMain"))
+    manifestFile.set(eventManifest)
+    generateTaskPath.set("${project.path}:kspCommonMainKotlinMetadata")
+    baselineRef.set(providers.gradleProperty("eventIdBaseline").orElse("origin/main"))
+    mrSha.set(providers.gradleProperty("autoMergeMrSha"))
+    reportFile.set(layout.buildDirectory.file("reports/autoMergeEligibility.json"))
+    diffFile.set(layout.buildDirectory.file("reports/autoMergeDiff.patch"))
+    contextFile.set(layout.buildDirectory.file("reports/autoMergeContext.md"))
 }
 
 // https://youtrack.jetbrains.com/issue/KT-42276
