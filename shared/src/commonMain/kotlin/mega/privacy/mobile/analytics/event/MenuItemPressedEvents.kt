@@ -2221,3 +2221,38 @@ interface MediaPreviewInfoMenuToolbar
     screen = "Media preview screen"
 )
 interface MediaPreviewMoreMenuToolbar
+
+@MenuItemEvent(
+    menuItem = "Remove backup folder",
+    menuType = MenuItemEvent.MenuType.Item,
+    screen = "Cloud Drive screen"
+)
+interface CloudDriveRemoveBackupFolderMenuItem
+
+@MenuItemEvent(
+    menuItem = "Manage",
+    menuType = MenuItemEvent.MenuType.Item,
+    screen = "Device Center screen"
+)
+interface DeviceCenterFolderManageMenuItem
+
+@MenuItemEvent(
+    menuItem = "Remove connection",
+    menuType = MenuItemEvent.MenuType.Item,
+    screen = "Device Center screen"
+)
+interface DeviceCenterFolderRemoveConnectionMenuItem
+
+@MenuItemEvent(
+    menuItem = "Exclusions",
+    menuType = MenuItemEvent.MenuType.Item,
+    screen = "Device Center screen"
+)
+interface DeviceCenterManageExclusionsMenuItem
+
+@MenuItemEvent(
+    menuItem = "Sync settings",
+    menuType = MenuItemEvent.MenuType.Item,
+    screen = "Device Center screen"
+)
+interface DeviceCenterManageSyncSettingsMenuItem
