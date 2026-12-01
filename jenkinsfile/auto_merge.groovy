@@ -253,7 +253,7 @@ List<String> commitStatusProblems() {
     for (String name : REQUIRED_STATUSES) {
         String state = latest[name]?.status
         if (state != 'success') {
-            problems << "${name}=${state ?: 'missing'}"
+            problems.add("${name}=${state ?: 'missing'}")
         }
     }
     return problems
@@ -415,25 +415,25 @@ boolean approvedByBot() {
 
 String resultNote(boolean eligible, String decision) {
     StringBuilder note = new StringBuilder()
-    note << "### Analytics auto-merge\n\n"
-    note << "Commit `${truncate(params.MR_SHA, 12)}`\n\n"
-    note << "**Eligibility gate:** ${eligible ? 'eligible' : 'not eligible'}\n"
+    note.append("### Analytics auto-merge\n\n")
+    note.append("Commit `${truncate(params.MR_SHA, 12)}`\n\n")
+    note.append("**Eligibility gate:** ${eligible ? 'eligible' : 'not eligible'}\n")
     for (def reason : (GATE?.reasons ?: [])) {
-        note << "- ${truncate(reason.toString().replace('\n', ' '), 500)}\n"
+        note.append("- ${truncate(reason.toString().replace('\n', ' '), 500)}\n")
     }
     def added = GATE?.addedEvents ?: []
     if (added) {
-        note << "\n**Added events**\n\n| Event | Type | Index | Android ID | iOS ID |\n|---|---|---|---|---|\n"
+        note.append("\n**Added events**\n\n| Event | Type | Index | Android ID | iOS ID |\n|---|---|---|---|---|\n")
         for (def event : added) {
-            note << "| ${event.name} | ${event.type} | ${event.index} | ${event.androidId ?: '-'} | ${event.iosId ?: '-'} |\n"
+            note.append("| ${event.name} | ${event.type} | ${event.index} | ${event.androidId ?: '-'} | ${event.iosId ?: '-'} |\n")
         }
     }
-    note << "\n**AI review:** ${aiSummary(eligible)}\n"
+    note.append("\n**AI review:** ${aiSummary(eligible)}\n")
     if (fileExists(REVIEW_OUTPUT_FILE)) {
-        note << "\n<details><summary>AI review report</summary>\n\n${readFile(REVIEW_OUTPUT_FILE)}\n\n</details>\n"
+        note.append("\n<details><summary>AI review report</summary>\n\n${readFile(REVIEW_OUTPUT_FILE)}\n\n</details>\n")
     }
-    note << "\n**Decision:** ${decision}\n"
-    note << "\nTo keep this merge request for a human, add the label `${MANUAL_REVIEW_LABEL}`.\n"
+    note.append("\n**Decision:** ${decision}\n")
+    note.append("\nTo keep this merge request for a human, add the label `${MANUAL_REVIEW_LABEL}`.\n")
     return note.toString()
 }
 
@@ -447,7 +447,7 @@ String aiSummary(boolean eligible) {
 String addedEventNames() {
     List<String> names = []
     for (def event : (GATE?.addedEvents ?: [])) {
-        names << event.name.toString()
+        names.add(event.name.toString())
     }
     return names.join(', ')
 }
