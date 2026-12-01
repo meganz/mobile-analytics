@@ -23,6 +23,13 @@ interface PasscodeBiometricUnlockDialog
 @DialogDisplayedEvent(dialog = "SpeedSelectedDialog", screen = "SpeedSelectedPopup")
 interface SpeedSelectedDialog
 
+/**
+ * The rebuilt video player showed the playback speed sheet. Kept apart from [SpeedSelectedDialog],
+ * which the legacy audio player also sends.
+ */
+@DialogDisplayedEvent(dialog = "Playback speed", screen = "Video player controller")
+interface VideoPlayerPlaybackSpeedDialogDisplayed
+
 @DialogDisplayedEvent(dialog = "AddSubtitleDialog", screen = "AddSubtitleDialog")
 interface AddSubtitleDialog
 

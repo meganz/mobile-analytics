@@ -46,6 +46,9 @@ interface VideoPlayerPinchToZoom
 @GestureEvent(gesture = "Slider drag to change playback speed", screen = "Audio player controller")
 interface AudioPlayerSpeedChangeBySlider
 
+@GestureEvent(gesture = "Slider drag to change playback speed", screen = "Video player controller")
+interface VideoPlayerSpeedChangeBySlider
+
 @GestureEvent(gesture = "Sync progress completed transfer swipe to clear", screen = "Sync progress")
 interface SyncProgressCompletedTransferSwipeToClear
 
