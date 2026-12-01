@@ -135,7 +135,7 @@ pipeline {
                     dir(TRUSTED_DIR) {
                         sh "./gradlew --no-daemon :shared:verifyAutoMergeEligibility -PautoMergeMrSha=${params.MR_SHA}"
                     }
-                    GATE = new groovy.json.JsonSlurperClassic().parseText(readFile(ELIGIBILITY_REPORT))
+                    GATE = parseJson(readFile(ELIGIBILITY_REPORT))
                     echo "Gate: eligible=${GATE.eligible}, reasons=${GATE.reasons}"
                 }
             }
@@ -330,8 +330,17 @@ void runAiReview() {
         echo "AI review failed: ${REVIEW_ERROR}"
     }
     if (fileExists(VERDICT_FILE)) {
-        VERDICT = new groovy.json.JsonSlurperClassic().parseText(readFile(VERDICT_FILE))
+        VERDICT = parseJson(readFile(VERDICT_FILE))
     }
+}
+
+/**
+ * Parses JSON outside the CPS transform. Jenkins saves the program state at every step, and the
+ * parser object is not serializable, so it must not be alive while a step such as readFile runs.
+ */
+@NonCPS
+Map parseJson(String text) {
+    return new groovy.json.JsonSlurperClassic().parseText(text) as Map
 }
 
 /**
