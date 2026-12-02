@@ -1446,3 +1446,11 @@ class MediaPreviewMoveToRubbishBinUndone(
 class MediaPreviewMoveToRubbishBinFailed(
     val isOnline: Boolean,
 )
+
+/**
+ * A sync or backup download hit the transfer quota and a new over-quota episode started in this
+ * process. It is not sent when the episode is extended; a new process that sees the same quota
+ * window sends it again.
+ */
+@GeneralEvent
+interface SyncTransferOverQuotaDetected

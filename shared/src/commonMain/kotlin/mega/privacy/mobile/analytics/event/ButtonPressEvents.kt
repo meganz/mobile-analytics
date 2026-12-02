@@ -3438,3 +3438,70 @@ interface MediaPreviewMoveToRubbishBinSharedFolderDialogCancelButton
     screen = "Media preview screen"
 )
 interface MediaPreviewMoveToRubbishBinRetryButton
+
+/**
+ * The user tapped Upgrade on the sync transfer over quota notification and the quota warning
+ * opened.
+ */
+@ButtonPressEvent(
+    buttonName = "Upgrade action on Sync transfer over quota notification"
+)
+interface SyncTransferOverQuotaNotificationUpgradeButtonPressed
+
+/**
+ * The user tapped Upgrade on the quota warning that a sync opened. It is sent in addition to the
+ * scenario event of the quota warning.
+ */
+@ButtonPressEvent(
+    buttonName = "Upgrade button for sync",
+    dialog = "Sync Transfer Over Quota Warning Dialog"
+)
+interface SyncTransferOverQuotaWarningUpgradeButtonPressed
+
+/**
+ * The user tapped View all plans on the quota warning that a sync opened. It is sent in addition
+ * to the scenario event of the quota warning.
+ */
+@ButtonPressEvent(
+    buttonName = "View all plans button for sync",
+    dialog = "Sync Transfer Over Quota Warning Dialog"
+)
+interface SyncTransferOverQuotaWarningViewAllPlansButtonPressed
+
+/**
+ * The user tapped Upgrade on the transfer over quota banner of the Sync list.
+ */
+@ButtonPressEvent(
+    buttonName = "Upgrade button on Sync list screen's transfer over quota banner",
+    screen = "Sync list"
+)
+interface SyncListTransferOverQuotaBannerUpgradeButtonPressed
+
+/**
+ * The user tapped Close on the transfer over quota banner of the Sync list. The banner shows Close
+ * only for Free accounts.
+ */
+@ButtonPressEvent(
+    buttonName = "Close button on Sync list screen's transfer over quota banner",
+    screen = "Sync list"
+)
+interface SyncListTransferOverQuotaBannerCloseButtonPressed
+
+/**
+ * The user tapped Upgrade on the transfer over quota banner of a sync in Sync progress. It is sent
+ * in addition to [SyncProgressUpgradeButtonPressed].
+ */
+@ButtonPressEvent(
+    buttonName = "Transfer over quota banner Upgrade button",
+    screen = "Sync progress"
+)
+interface SyncProgressTransferOverQuotaBannerUpgradeButtonPressed
+
+/**
+ * The user tapped Upgrade on the sync storage over quota notification and the storage warning
+ * opened.
+ */
+@ButtonPressEvent(
+    buttonName = "Upgrade action on Sync storage over quota notification"
+)
+interface SyncStorageOverQuotaNotificationUpgradeButtonPressed

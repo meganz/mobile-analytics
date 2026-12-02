@@ -138,3 +138,10 @@ interface BatchRenameExtensionChangeDialogDisplayed
     screen = "Media preview screen"
 )
 interface MediaPreviewMoveToRubbishBinSharedFolderDialogDisplayed
+
+/**
+ * The quota warning opened from a sync. It is sent in addition to the scenario screen view of the
+ * quota warning, for example [TransferAllUsedFreeUserDialogScreen].
+ */
+@DialogDisplayedEvent(dialog = "Sync Transfer Over Quota Warning Dialog")
+interface SyncTransferOverQuotaWarningDisplayed

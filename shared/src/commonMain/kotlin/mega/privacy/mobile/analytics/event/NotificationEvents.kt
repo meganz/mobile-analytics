@@ -73,3 +73,35 @@ interface SubscriptionOfferNotificationReceived
 
 @NotificationEvent
 interface SubscriptionOfferNotificationTapped
+
+/**
+ * The sync transfer over quota notification was posted. It is not sent when the notification
+ * permission or the channel blocks the post.
+ */
+@NotificationEvent
+interface SyncTransferOverQuotaNotificationDisplayed
+
+/**
+ * The user tapped the body of the sync transfer over quota notification and the Sync list opened.
+ */
+@NotificationEvent
+interface SyncTransferOverQuotaNotificationTapped
+
+/**
+ * The Sync list showed the transfer over quota banner, once per episode for each visit to the list.
+ */
+@NotificationEvent
+interface SyncListTransferOverQuotaBannerDisplayed
+
+/**
+ * The sync storage over quota notification was posted. It is not sent when the notification
+ * permission or the channel blocks the post.
+ */
+@NotificationEvent
+interface SyncStorageOverQuotaNotificationDisplayed
+
+/**
+ * The user tapped the body of the sync storage over quota notification and the Sync list opened.
+ */
+@NotificationEvent
+interface SyncStorageOverQuotaNotificationTapped
