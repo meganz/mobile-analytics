@@ -3505,3 +3505,9 @@ interface SyncProgressTransferOverQuotaBannerUpgradeButtonPressed
     buttonName = "Upgrade action on Sync storage over quota notification"
 )
 interface SyncStorageOverQuotaNotificationUpgradeButtonPressed
+
+/**
+ * The user tapped "Upgrade now" on the free account limit dialog.
+ */
+@ButtonPressEvent(buttonName = "Upgrade now", dialog = "Free account limit dialog")
+interface FreeAccountLimitUpgradeButtonPressed

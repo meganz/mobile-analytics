@@ -340,3 +340,9 @@ interface SyncProgressScreen
 
 @ScreenViewEvent
 interface TextEditorRtfPreviewScreen
+
+/**
+ * The login screen that adds another account to the account switcher opened.
+ */
+@ScreenViewEvent
+interface AddAccountScreen

@@ -485,3 +485,9 @@ interface BatchRenameAddTextModeSelected
  */
 @ItemSelectedEvent
 interface BatchRenameReplaceTextModeSelected
+
+/**
+ * The user selected another account in the account switcher sheet to switch to it.
+ */
+@ItemSelectedEvent
+interface SwitchAccountSheetAccountSelected

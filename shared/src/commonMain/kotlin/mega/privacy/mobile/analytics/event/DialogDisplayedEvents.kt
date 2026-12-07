@@ -145,3 +145,16 @@ interface MediaPreviewMoveToRubbishBinSharedFolderDialogDisplayed
  */
 @DialogDisplayedEvent(dialog = "Sync Transfer Over Quota Warning Dialog")
 interface SyncTransferOverQuotaWarningDisplayed
+
+/**
+ * The account switcher sheet opened, which lists the registered accounts.
+ */
+@DialogDisplayedEvent(dialog = "Switch account sheet", screen = "Menu Screen")
+interface SwitchAccountSheetDisplayed
+
+/**
+ * The free account limit dialog opened, because more than one free account is in the account
+ * switcher. It includes the dialog for an expired Pro plan.
+ */
+@DialogDisplayedEvent(dialog = "Free account limit dialog")
+interface FreeAccountLimitDialogDisplayed

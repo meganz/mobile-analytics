@@ -1454,3 +1454,78 @@ class MediaPreviewMoveToRubbishBinFailed(
  */
 @GeneralEvent
 interface SyncTransferOverQuotaDetected
+
+/**
+ * An account switch finished, and the app shows the account that the user selected.
+ */
+@GeneralEvent
+interface SwitchAccountSucceeded
+
+/**
+ * An account switch failed. It is sent when the app shows the failure message, or the login screen
+ * when the app cannot go back to the account in use.
+ *
+ * @property reason Why the switch failed. Each failure sends exactly one value.
+ * @property errorCode The SDK error code, when the failure has one. Null otherwise.
+ */
+@GeneralEvent
+class SwitchAccountFailed(val reason: Reason, val errorCode: Int?) {
+    /**
+     * Reason of the failure.
+     */
+    enum class Reason {
+        /**
+         * The session of the selected account is no longer valid, so the account is removed.
+         */
+        SessionExpired,
+
+        /**
+         * The selected account is blocked.
+         */
+        AccountBlocked,
+
+        /**
+         * The device has no network connection, or the session check timed out.
+         */
+        NoNetwork,
+
+        /**
+         * The account in use could not be saved, so the switch did not start.
+         */
+        AccountInUseNotSaved,
+
+        /**
+         * The login to the selected account failed, so the app went back to the account in use.
+         */
+        ReturnedToPreviousAccount,
+
+        /**
+         * Going back to the account in use also failed, so the app shows the login screen.
+         */
+        ReturnToPreviousAccountFailed,
+
+        /**
+         * Any other error.
+         */
+        Other
+    }
+}
+
+/**
+ * An account was added to the account switcher after the login on the add account screen.
+ */
+@GeneralEvent
+interface AddAccountSucceeded
+
+/**
+ * The user removed an account from the account switcher sheet.
+ */
+@GeneralEvent
+interface SwitchAccountSheetAccountRemoved
+
+/**
+ * A free account was removed from the account switcher to resolve the free account limit, either
+ * the account in use or the other free account.
+ */
+@GeneralEvent
+interface FreeAccountLimitAccountRemoved
