@@ -158,3 +158,10 @@ interface SwitchAccountSheetDisplayed
  */
 @DialogDisplayedEvent(dialog = "Free account limit dialog")
 interface FreeAccountLimitDialogDisplayed
+
+/**
+ * The "All cache cleared" dialog opened on the Storage cache screen, because no cache is left
+ * after the app finished clearing.
+ */
+@DialogDisplayedEvent(dialog = "All cache cleared dialog", screen = "Storage cache screen")
+interface StorageCacheAllClearedDialog

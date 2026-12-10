@@ -3511,3 +3511,28 @@ interface SyncStorageOverQuotaNotificationUpgradeButtonPressed
  */
 @ButtonPressEvent(buttonName = "Upgrade now", dialog = "Free account limit dialog")
 interface FreeAccountLimitUpgradeButtonPressed
+
+/**
+ * The user tapped the "Clear" button with the selected size, for example "Clear 120 MB", on
+ * the Storage cache screen. The app clears the cache without a confirmation dialog.
+ */
+@ButtonPressEvent(buttonName = "Clear", screen = "Storage cache screen")
+interface StorageCacheClearButtonPressed
+
+/**
+ * The user tapped "Remove" in the remove offline files dialog on the Storage offline files
+ * screen.
+ */
+@ButtonPressEvent(
+    buttonName = "Remove",
+    screen = "Storage offline files screen",
+    dialog = "Remove offline files dialog"
+)
+interface StorageOfflineFilesRemoveDialogConfirmed
+
+/**
+ * The user tapped "Stop" while the app was clearing the cache on the Storage cache screen or
+ * removing offline files on the Storage offline files screen. Both screens send this event.
+ */
+@ButtonPressEvent(buttonName = "Stop")
+interface StorageClearStopButtonPressed

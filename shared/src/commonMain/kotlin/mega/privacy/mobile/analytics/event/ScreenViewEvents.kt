@@ -346,3 +346,21 @@ interface TextEditorRtfPreviewScreen
  */
 @ScreenViewEvent
 interface AddAccountScreen
+
+/**
+ * The Storage screen opened. It shows the data that MEGA stores on the device.
+ */
+@ScreenViewEvent
+interface StorageScreen
+
+/**
+ * The Storage cache screen opened, which lists the cache that the user can clear.
+ */
+@ScreenViewEvent
+interface StorageCacheScreen
+
+/**
+ * The Storage offline files screen opened, which lists the offline files with their sizes.
+ */
+@ScreenViewEvent
+interface StorageOfflineFilesScreen
