@@ -1182,6 +1182,60 @@ class ExternalPdfUploadStarted(
     val isLoggedIn: Boolean,
 )
 
+/**
+ * The text editor opened a text file that another app sent to MEGA.
+ *
+ * @property isEditIntent True when the other app asked MEGA to edit the file (`ACTION_EDIT`), false
+ * when it asked MEGA to show the file (`ACTION_VIEW`).
+ * @property isLoggedIn True when the user is logged in at the time of the event.
+ */
+@GeneralEvent
+class ExternalTextOpened(
+    val isEditIntent: Boolean,
+    val isLoggedIn: Boolean,
+)
+
+/**
+ * The user tapped "Save to MEGA" in the text editor for a text file that another app sent to MEGA.
+ * Divide by [ExternalTextOpened] to get the share of opens that the user saves.
+ *
+ * @property isLoggedIn True when the user is logged in at the time of the event. It can differ
+ * from the value of the [ExternalTextOpened] event, because the user can log in after the open.
+ */
+@GeneralEvent
+class ExternalTextSaveToCloudDriveTapped(
+    val isLoggedIn: Boolean,
+)
+
+/**
+ * The upload of a text file that another app sent to MEGA started.
+ *
+ * @property isLoggedIn True when the user is logged in at the time of the event.
+ */
+@GeneralEvent
+class ExternalTextUploadStarted(
+    val isLoggedIn: Boolean,
+)
+
+/**
+ * The text editor wrote the changes of a text file back to the file of the other app that sent
+ * it to MEGA with `ACTION_EDIT`.
+ */
+@GeneralEvent
+interface ExternalTextSavedToOriginal
+
+/**
+ * The text editor could not write the changes of a text file back to the file of the other app
+ * that sent it to MEGA with `ACTION_EDIT`.
+ *
+ * @property isPermissionDenied True when the other app did not give MEGA permission to write the
+ * file, or the permission ended. False for other errors, for example an I/O error.
+ */
+@GeneralEvent
+class ExternalTextSaveToOriginalFailed(
+    val isPermissionDenied: Boolean,
+)
+
 @GeneralEvent
 interface VideoPlayerOpenedWithShuffleOn
 
