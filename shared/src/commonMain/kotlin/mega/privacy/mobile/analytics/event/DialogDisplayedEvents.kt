@@ -172,3 +172,10 @@ interface StorageCacheAllClearedDialog
  */
 @DialogDisplayedEvent(dialog = "Switch account sheet", screen = "Login Screen")
 interface LoginSwitchAccountSheetDisplayed
+
+/**
+ * The colour theme dialog opened on the Appearance settings screen, because the user tapped the
+ * Colour theme row. The dialog lists the Light, Dark and System options.
+ */
+@DialogDisplayedEvent(dialog = "Colour theme dialog", screen = "Appearance settings screen")
+interface ColourThemeDialogDisplayed

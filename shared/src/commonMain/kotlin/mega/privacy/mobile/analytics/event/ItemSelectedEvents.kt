@@ -491,3 +491,26 @@ interface BatchRenameReplaceTextModeSelected
  */
 @ItemSelectedEvent
 interface SwitchAccountSheetAccountSelected
+
+/**
+ * The user selected the Light option in the colour theme dialog of the Appearance settings screen.
+ * It is sent also when Light is already the colour theme.
+ */
+@ItemSelectedEvent
+interface ColourThemeLightOptionSelected
+
+/**
+ * The user selected the Dark option in the colour theme dialog of the Appearance settings screen.
+ * It is sent also when Dark is already the colour theme.
+ */
+@ItemSelectedEvent
+interface ColourThemeDarkOptionSelected
+
+/**
+ * The user selected the System option in the colour theme dialog of the Appearance settings
+ * screen, so that the app uses the colour theme of the device. On Android 9 and lower, the app
+ * uses dark colours when the Battery Saver is on. It is sent also when System is already the
+ * colour theme.
+ */
+@ItemSelectedEvent
+interface ColourThemeSystemOptionSelected
