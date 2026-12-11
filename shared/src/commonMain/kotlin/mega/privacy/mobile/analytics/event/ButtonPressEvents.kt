@@ -362,6 +362,13 @@ interface SlideshowSettingSpeedNormalButton
 interface SlideshowSettingSpeedFastButton
 
 @ButtonPressEvent(
+    buttonName = "Slideshow preference speed very slow 15s",
+    screen = "Slideshow settings screen",
+    dialog = "SlideshowSpeedDialog"
+)
+interface SlideshowSettingSpeedVerySlowButton
+
+@ButtonPressEvent(
     buttonName = "Slideshow preference order shuffle",
     screen = "Slideshow settings screen",
     dialog = "SlideshowOrderDialog"
