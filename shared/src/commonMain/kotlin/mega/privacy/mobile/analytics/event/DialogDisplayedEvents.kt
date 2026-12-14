@@ -165,3 +165,10 @@ interface FreeAccountLimitDialogDisplayed
  */
 @DialogDisplayedEvent(dialog = "All cache cleared dialog", screen = "Storage cache screen")
 interface StorageCacheAllClearedDialog
+
+/**
+ * The account switcher sheet opened from the "+N" button of the saved accounts on the login
+ * screen, because the saved accounts do not fit in one row.
+ */
+@DialogDisplayedEvent(dialog = "Switch account sheet", screen = "Login Screen")
+interface LoginSwitchAccountSheetDisplayed
