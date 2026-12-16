@@ -3543,3 +3543,36 @@ interface StorageOfflineFilesRemoveDialogConfirmed
  */
 @ButtonPressEvent(buttonName = "Stop")
 interface StorageClearStopButtonPressed
+
+/**
+ * The user tapped "Explore" in the one-time start screen tooltip above the bottom navigation
+ * bar on the Home screen. The app opens the Customise navigation screen.
+ */
+@ButtonPressEvent(
+    buttonName = "Explore",
+    screen = "Home",
+    dialog = "StartScreenTooltip"
+)
+interface StartScreenTooltipExploreButtonPressed
+
+/**
+ * The user tapped the close button of the one-time start screen tooltip above the bottom
+ * navigation bar on the Home screen.
+ */
+@ButtonPressEvent(
+    buttonName = "Dismiss",
+    screen = "Home",
+    dialog = "StartScreenTooltip"
+)
+interface StartScreenTooltipDismissButtonPressed
+
+/**
+ * The user with a Free account tapped the Home row on the Customise navigation screen. For a
+ * Free account the row shows the "Pro only" label, because only accounts with a paid plan can
+ * change the start screen. The app opens the upgrade screen.
+ */
+@ButtonPressEvent(
+    buttonName = "Start screen upsell",
+    screen = "CustomiseNavigation"
+)
+interface CustomiseNavigationStartScreenUpsellButtonPressed

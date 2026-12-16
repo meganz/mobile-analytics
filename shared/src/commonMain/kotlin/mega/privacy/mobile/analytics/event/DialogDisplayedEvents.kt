@@ -179,3 +179,11 @@ interface LoginSwitchAccountSheetDisplayed
  */
 @DialogDisplayedEvent(dialog = "Colour theme dialog", screen = "Appearance settings screen")
 interface ColourThemeDialogDisplayed
+
+/**
+ * The one-time start screen tooltip opened above the bottom navigation bar on the Home screen.
+ * The tooltip tells the user that accounts with a paid plan can change the screen that the app
+ * opens on.
+ */
+@DialogDisplayedEvent(dialog = "StartScreenTooltip", screen = "Home")
+interface StartScreenTooltipDisplayed
