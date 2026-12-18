@@ -1587,6 +1587,8 @@ interface FreeAccountLimitAccountRemoved
 /**
  * The Camera Uploads Progress screen showed the banner for files that failed to upload. Sent once
  * per visit to the screen.
+ *
+ * @property failedFilesCount The number of failed files when the banner is shown.
  */
 @GeneralEvent
 class CameraUploadProgressFailedBannerDisplayed(val failedFilesCount: Int)

@@ -3588,21 +3588,21 @@ interface CustomiseNavigationStartScreenUpsellButtonPressed
 interface CameraUploadProgressRetryAllButtonPressed
 
 /**
- * The user retried one failed file on the Camera Uploads Progress screen, from its swipe action or
- * its more menu. The app queues the file again.
+ * The user retried one failed file on the Camera Uploads Progress screen with its Retry swipe
+ * action, a full swipe or the VoiceOver action. The app queues the file again.
  */
 @ButtonPressEvent(
-    buttonName = "Retry failed file",
+    buttonName = "Failed file swipe gesture - Retry",
     screen = "CameraUploadProgress"
 )
-interface CameraUploadProgressRetryFileButtonPressed
+interface CameraUploadProgressSwipeGestureRetryButtonPressed
 
 /**
- * The user cancelled the upload of one failed file on the Camera Uploads Progress screen, from its
- * swipe action or its more menu.
+ * The user cancelled the upload of one failed file on the Camera Uploads Progress screen with its
+ * Cancel swipe action or the VoiceOver action.
  */
 @ButtonPressEvent(
-    buttonName = "Cancel failed file upload",
+    buttonName = "Failed file swipe gesture - Cancel",
     screen = "CameraUploadProgress"
 )
-interface CameraUploadProgressCancelFileButtonPressed
+interface CameraUploadProgressSwipeGestureCancelButtonPressed

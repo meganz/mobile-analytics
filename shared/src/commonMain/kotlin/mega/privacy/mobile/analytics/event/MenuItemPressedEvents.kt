@@ -2256,3 +2256,25 @@ interface DeviceCenterManageExclusionsMenuItem
     screen = "Device Center screen"
 )
 interface DeviceCenterManageSyncSettingsMenuItem
+
+/**
+ * The user selected Retry in the more menu of a failed file on the Camera Uploads Progress screen.
+ * The app queues the file again.
+ */
+@MenuItemEvent(
+    menuItem = "Failed file retry menu",
+    menuType = MenuItemEvent.MenuType.Item,
+    screen = "CameraUploadProgress"
+)
+interface CameraUploadProgressFailedItemRetryMenuItem
+
+/**
+ * The user selected Cancel upload in the more menu of a failed file on the Camera Uploads Progress
+ * screen.
+ */
+@MenuItemEvent(
+    menuItem = "Failed file cancel menu",
+    menuType = MenuItemEvent.MenuType.Item,
+    screen = "CameraUploadProgress"
+)
+interface CameraUploadProgressFailedItemCancelMenuItem
