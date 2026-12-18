@@ -1583,3 +1583,10 @@ interface SwitchAccountSheetAccountRemoved
  */
 @GeneralEvent
 interface FreeAccountLimitAccountRemoved
+
+/**
+ * The Camera Uploads Progress screen showed the banner for files that failed to upload. Sent once
+ * per visit to the screen.
+ */
+@GeneralEvent
+class CameraUploadProgressFailedBannerDisplayed(val failedFilesCount: Int)

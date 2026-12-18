@@ -3576,3 +3576,33 @@ interface StartScreenTooltipDismissButtonPressed
     screen = "CustomiseNavigation"
 )
 interface CustomiseNavigationStartScreenUpsellButtonPressed
+
+/**
+ * The user tapped Retry on the failed files banner or on the Failed section header of the Camera
+ * Uploads Progress screen. The app queues all failed files again.
+ */
+@ButtonPressEvent(
+    buttonName = "Retry all failed files",
+    screen = "CameraUploadProgress"
+)
+interface CameraUploadProgressRetryAllButtonPressed
+
+/**
+ * The user retried one failed file on the Camera Uploads Progress screen, from its swipe action or
+ * its more menu. The app queues the file again.
+ */
+@ButtonPressEvent(
+    buttonName = "Retry failed file",
+    screen = "CameraUploadProgress"
+)
+interface CameraUploadProgressRetryFileButtonPressed
+
+/**
+ * The user cancelled the upload of one failed file on the Camera Uploads Progress screen, from its
+ * swipe action or its more menu.
+ */
+@ButtonPressEvent(
+    buttonName = "Cancel failed file upload",
+    screen = "CameraUploadProgress"
+)
+interface CameraUploadProgressCancelFileButtonPressed
