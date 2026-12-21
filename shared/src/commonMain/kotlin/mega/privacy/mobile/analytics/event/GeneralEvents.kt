@@ -1183,6 +1183,67 @@ class ExternalPdfUploadStarted(
 )
 
 /**
+ * The Office viewer showed a Word document (DOCX). Sent once for each open of a file, when the
+ * first page is on the screen.
+ */
+@GeneralEvent
+interface OfficeViewerDocxOpened
+
+/**
+ * The Office viewer showed a presentation (PPTX). Sent once for each open of a file, when the
+ * first slide is on the screen.
+ */
+@GeneralEvent
+interface OfficeViewerPptxOpened
+
+/**
+ * The Office viewer showed a spreadsheet (XLSX). Sent once for each open of a file, when the
+ * first sheet is on the screen.
+ */
+@GeneralEvent
+interface OfficeViewerXlsxOpened
+
+/**
+ * The Office viewer could not show a file. Divide by the sum of the opened events of the same
+ * format and this event to get the share of opens that fail.
+ *
+ * @property format The format of the file: "docx", "pptx" or "xlsx".
+ * @property reason The kind of failure, from a fixed list: "unsupported", "encrypted",
+ * "too_large", "damaged" or "not_available". It is not the text of an error.
+ */
+@GeneralEvent
+class OfficeViewerLoadFailed(
+    val format: String,
+    val reason: String,
+)
+
+/**
+ * The Office viewer opened a file that another app sent to MEGA.
+ *
+ * @property isLoggedIn True when the user is logged in at the time of the event.
+ * @property format The format of the file: "docx", "pptx" or "xlsx".
+ */
+@GeneralEvent
+class ExternalOfficeOpened(
+    val isLoggedIn: Boolean,
+    val format: String,
+)
+
+/**
+ * The user tapped "Save to MEGA" in the Office viewer for a file that another app sent to MEGA.
+ * Divide by [ExternalOfficeOpened] to get the share of opens that the user saves.
+ *
+ * @property isLoggedIn True when the user is logged in at the time of the event. It can differ
+ * from the value of the [ExternalOfficeOpened] event, because the user can log in after the open.
+ * @property format The format of the file: "docx", "pptx" or "xlsx".
+ */
+@GeneralEvent
+class ExternalOfficeSaveToCloudDriveTapped(
+    val isLoggedIn: Boolean,
+    val format: String,
+)
+
+/**
  * The text editor opened a text file that another app sent to MEGA.
  *
  * @property isEditIntent True when the other app asked MEGA to edit the file (`ACTION_EDIT`), false
