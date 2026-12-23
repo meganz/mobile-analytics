@@ -3606,3 +3606,57 @@ interface CameraUploadProgressSwipeGestureRetryButtonPressed
     screen = "CameraUploadProgress"
 )
 interface CameraUploadProgressSwipeGestureCancelButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "File link export download sheet row",
+    screen = "File link"
+)
+interface FileLinkExportDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "File link copy to offline download sheet row",
+    screen = "File link"
+)
+interface FileLinkCopyToOfflineDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "File link save to photos download sheet row",
+    screen = "File link"
+)
+interface FileLinkSaveToPhotosDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Folder link export download sheet row",
+    screen = "Folder link"
+)
+interface FolderLinkExportDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Folder link copy to offline download sheet row",
+    screen = "Folder link"
+)
+interface FolderLinkCopyToOfflineDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Folder link save to photos download sheet row",
+    screen = "Folder link"
+)
+interface FolderLinkSaveToPhotosDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Album link export download sheet row",
+    screen = "Album import screen"
+)
+interface AlbumLinkExportDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Album link copy to offline download sheet row",
+    screen = "Album import screen"
+)
+interface AlbumLinkCopyToOfflineDownloadSheetButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Album link download anchored button",
+    screen = "Album import screen"
+)
+interface AlbumLinkDownloadAnchoredButtonPressed
