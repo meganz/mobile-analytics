@@ -1436,6 +1436,33 @@ interface SyncCardIssuesInfoButtonPressed
 interface TextEditorEditButtonPressed
 
 @ButtonPressEvent(
+    buttonName = "Copy",
+    screen = "CSV editor screen",
+    dialog = "CSV cell value"
+)
+interface CsvEditorCellValueCopyButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Save",
+    screen = "CSV editor screen"
+)
+interface CsvEditorSaveButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Discard",
+    screen = "CSV editor screen",
+    dialog = "CSV discard changes"
+)
+interface CsvEditorDiscardChangesDiscardButtonPressed
+
+@ButtonPressEvent(
+    buttonName = "Cancel",
+    screen = "CSV editor screen",
+    dialog = "CSV discard changes"
+)
+interface CsvEditorDiscardChangesCancelButtonPressed
+
+@ButtonPressEvent(
     buttonName = "Turn on autolock toggle",
     screen = "Settings Screen"
 )

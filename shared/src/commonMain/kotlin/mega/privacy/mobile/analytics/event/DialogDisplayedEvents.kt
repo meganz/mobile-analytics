@@ -187,3 +187,9 @@ interface ColourThemeDialogDisplayed
  */
 @DialogDisplayedEvent(dialog = "StartScreenTooltip", screen = "Home")
 interface StartScreenTooltipDisplayed
+
+@DialogDisplayedEvent(dialog = "CSV cell value", screen = "CSV editor screen")
+interface CsvEditorCellValueDialog
+
+@DialogDisplayedEvent(dialog = "CSV discard changes", screen = "CSV editor screen")
+interface CsvEditorDiscardChangesDialog

@@ -983,6 +983,45 @@ interface PlainTextFileCreated
 @GeneralEvent
 interface RichTextFileCreated
 
+@GeneralEvent
+interface CsvEditorLoadSucceeded
+
+@GeneralEvent
+interface CsvEditorLoadFailed
+
+@GeneralEvent
+interface CsvEditorClosedWhileLoading
+
+@GeneralEvent
+interface CsvEditorFileOverSizeLimit
+
+@GeneralEvent
+interface CsvEditorTooManyColumns
+
+@GeneralEvent
+interface CsvEditorTooLargeToEditNoticeDisplayed
+
+@GeneralEvent
+interface CsvEditorUnevenRowsWarningDisplayed
+
+@GeneralEvent
+interface CsvEditorUnclosedQuoteWarningDisplayed
+
+@GeneralEvent
+interface CsvEditorEditModeStarted
+
+@GeneralEvent
+interface CsvEditorFirstEditMade
+
+@GeneralEvent
+interface CsvEditorEditModeLeftWithoutChanges
+
+@GeneralEvent
+interface CsvEditorSaveSucceeded
+
+@GeneralEvent
+interface CsvEditorSaveFailed
+
 /**
  * The Continue where you left off carousel was shown on Home with at least one item. Sent at most
  * once per app session (process): not again on scroll, recomposition, rotation, tab switches or

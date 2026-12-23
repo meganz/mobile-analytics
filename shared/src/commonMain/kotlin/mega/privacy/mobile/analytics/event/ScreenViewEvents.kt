@@ -168,6 +168,9 @@ interface NotificationCentreScreen
 interface TextEditorScreen
 
 @ScreenViewEvent
+interface CsvEditorScreen
+
+@ScreenViewEvent
 interface RegionsListScreen
 
 @ScreenViewEvent
